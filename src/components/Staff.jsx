@@ -8,21 +8,21 @@ const Staff = () => {
             name: "Carlo Di Matteo",
             title: "Ingeniero Civil",
             role: "Cálculo Estructural & Dirección Técnica",
-            image: "/staff-carlo.svg"
-        },
-        {
-            id: 2,
-            name: "Carla Di Matteo",
-            title: "Ingeniera Civil",
-            role: "Gestión de Proyectos & Control de Calidad",
-            image: "/staff-carla.svg"
+            image: "/staff-carlo.jpg"
         },
         {
             id: 3,
             name: "Andrea Di Matteo",
             title: "Arquitecta",
             role: "Diseño Arquitectónico & Dirección Creativa",
-            image: "/staff-andrea.svg"
+            image: "/staff-andrea.jpg"
+        },
+        {
+            id: 2,
+            name: "Carla Di Matteo",
+            title: "Ingeniera Civil",
+            role: "Gestión de Proyectos & Control de Calidad",
+            image: "/staff-carla.jpg"
         }
     ]
 

@@ -30,7 +30,7 @@ export const Reveal = ({ children, width = "fit-content" }) => {
 }
 
 const ProjectCard = ({ project }) => {
-    const [isHovered, setIsHovered] = useState(false)
+    const [isHovered, setIsHovered] = useState(false);
 
     return (
         <div
@@ -39,36 +39,51 @@ const ProjectCard = ({ project }) => {
             onMouseLeave={() => setIsHovered(false)}
         >
             <Reveal width="100%">
-                <div className="project-card-img-wrapper">
-                    <img src={project.img} alt={project.title} />
+                <div className="project-card-img-wrapper" style={{ overflow: 'hidden', borderRadius: '4px' }}>
+                    <motion.img
+                        src={project.img}
+                        alt={project.title}
+                        initial={{ scale: 1.1 }}
+                        animate={{ scale: isHovered ? 1.15 : 1.1 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            display: 'block'
+                        }}
+                    />
 
-                    {/* Technical Overlay on Hover */}
+                    {/* Technical Overlay */}
                     <motion.div
                         className="technical-overlay"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: isHovered ? 1 : 0 }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ duration: 0.4 }}
                     >
                         <div className="tech-grid">
+                            <div className="tech-data">
+                                <span className="tech-label">PROJECT ID</span>
+                                <span className="tech-value">{project.projectId}</span>
+                            </div>
                             <div className="tech-data">
                                 <span className="tech-label">COORDINATES</span>
                                 <span className="tech-value">{project.coordinates}</span>
                             </div>
                             <div className="tech-data">
                                 <span className="tech-label">AREA</span>
-                                <span className="tech-value">{project.area} m²</span>
-                            </div>
-                            <div className="tech-data">
-                                <span className="tech-label">PROJECT ID</span>
-                                <span className="tech-value">{project.projectId}</span>
+                                <span className="tech-value">{project.area} M²</span>
                             </div>
                         </div>
                     </motion.div>
                 </div>
 
-                <div className="project-info">
-                    <p className="project-meta">{project.category} • {project.year}</p>
-                    <h3 className="project-title">{project.title}</h3>
+                <div className="project-info" style={{ marginTop: '20px' }}>
+                    <p className="project-meta" style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>{project.category}</span>
+                        <span>{project.year}</span>
+                    </p>
+                    <h3 className="project-title" style={{ fontSize: '1.2rem', marginTop: '5px' }}>{project.title}</h3>
                 </div>
             </Reveal>
         </div>

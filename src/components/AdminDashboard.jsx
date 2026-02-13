@@ -143,19 +143,6 @@ const AdminDashboard = ({ onLogout }) => {
 
                 {renderContent()}
 
-                {!activeModule && (
-                    <div style={{ marginTop: '4rem', padding: '2rem', background: 'rgba(255,255,255,0.02)', borderRadius: '8px' }}>
-                        <h3 style={{ marginBottom: '1.5rem' }}>Actividad Reciente</h3>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            {[1, 2, 3].map((item) => (
-                                <div key={item} style={{ padding: '1rem', background: 'rgba(0,0,0,0.2)', borderRadius: '4px', fontSize: '0.9rem', display: 'flex', justifyContent: 'space-between' }}>
-                                    <span>Actualización de proyecto: <strong>Casa Lago</strong></span>
-                                    <span style={{ color: 'var(--color-text-muted)' }}>Hace 2 horas</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                )}
             </main>
         </div>
     );
